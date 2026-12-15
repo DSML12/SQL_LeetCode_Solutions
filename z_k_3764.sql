@@ -7,7 +7,7 @@ With cte As (
         And Avg(course_rating) >= 4
 )
 
-# find course pairs and get transition count
+# find course pairs and get transition count for top performing students 
 Select  first_course,
         course_name as 'second_course',
         count(*) as 'transition_count'
