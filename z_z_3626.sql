@@ -1,4 +1,3 @@
-# Write your MySQL query statement below
 With cte_1 As (
     Select store_id
     From inventory
