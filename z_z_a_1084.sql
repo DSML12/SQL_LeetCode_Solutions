@@ -1,18 +1,14 @@
-# compute first quarter percentage
-With firstq As (
-    Select  product_id,
-            Avg (
-                Case When Year(sale_date) = 2019 And
-                        Month(sale_date) Between 1 and 3 Then 1 
-                    Else 0 End
-            ) As pct_1st_q
+# find product to exclude
+With to_exclude As (
+    Select Distinct(product_id) as 'dst_prod_id'
     From Sales
-    Group by product_id
+    Where Year(sale_date) <> 2019 
+        Or Month(sale_date) >  3
 )
 
-Select  f.product_id,
-        product_name
-From firstq f
-Join Product p
-on f.product_id = p.product_id
-Where pct_1st_q = 1
+# exlude products in the cte and those that were not sold
+Select  product_id,
+        product_name 
+From Product 
+Where product_id Not in (Select dst_prod_id From to_exclude)
+    And product_id in (Select Distinct(product_id) From sales)
